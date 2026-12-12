@@ -12,6 +12,8 @@
 - Server GC: disabled
 - Benchmark project target: `net8.0`
 
+These are historical results from when the benchmark project targeted .NET 8. The benchmark project now targets .NET 10; the results below have not been re-measured.
+
 ## Command and configuration
 
 Run from the repository root:
