@@ -8,7 +8,7 @@ It generates and validates codes only. It does not store them, resolve redirects
 
 ## Install
 
-The library targets .NET 8 and .NET 10. The repository currently produces a local NuGet package named `CompactCodes` at version `1.0.0`. Only the local package is verified; availability on public NuGet feeds has not been checked.
+The library targets .NET 10. The repository currently produces a local NuGet package named `CompactCodes` at version `1.0.0-rc.1`. Only the local package is verified; availability on public NuGet feeds has not been checked.
 
 To reference the source project from another project:
 
@@ -19,7 +19,7 @@ To reference the source project from another project:
 To consume the package built locally in this repository, point NuGet at the local package directory:
 
 ```powershell
-dotnet add YourApp.csproj package CompactCodes --version 1.0.0 --source ..\CompactCodes\artifacts\packages
+dotnet add YourApp.csproj package CompactCodes --version 1.0.0-rc.1 --source ..\CompactCodes\artifacts\packages
 ```
 
 The DI quick start below uses `Microsoft.Extensions.DependencyInjection`. Standalone console applications should reference that package (the sample uses version `9.0.0`); hosted applications can use their existing DI container.
@@ -101,7 +101,7 @@ The generator uses a cryptographic random source, but an unpredictable code is *
 
 ## Sample app
 
-The console sample is in [samples/CompactCodes.Sample](samples/CompactCodes.Sample). It requires the .NET 10 SDK to build the full multi-target solution; the sample itself targets .NET 8.
+The console sample is in [samples/CompactCodes.Sample](samples/CompactCodes.Sample). It targets .NET 10 and requires the .NET 10 SDK.
 
 Run it from the repository root:
 
@@ -119,13 +119,14 @@ For uniqueness, enforce a database UNIQUE constraint and retry on collision.
 
 ## Testing & compatibility
 
-The library and test project target .NET 8 and .NET 10. From the repository root, run:
+The library and test project target .NET 10. From the repository root, run:
 
 ```powershell
 dotnet test CompactCodes.sln --configuration Release
 ```
 
-This builds and tests both target frameworks. The sample can be run using the command in [Sample app](#sample-app).
+This builds and tests the .NET 10 target. The sample can be run using the command in [Sample app](#sample-app).
+NuGet dependency versions are centrally managed in `Directory.Packages.props`. The library package version is maintained in `Directory.Build.props`, alongside common build settings.
 
 The statistical test campaign reports duplicate observations from 100,000 generated 10-character values over a 16-character alphabet. It allows up to five observed duplicate values; from the expected 0.004547 colliding pairs, Markov's inequality bounds the probability of exceeding that limit to less than 0.1%. A nonzero collision count is not itself a failure.
 
@@ -139,6 +140,6 @@ It measures serial codes/second and managed allocations/code, plus parallel code
 
 ## Versioning/license
 
-The local package currently packs as `CompactCodes` version `1.0.0`; a release/versioning policy has not been established.
+The local package currently packs as `CompactCodes` version `1.0.0-rc.1`; a release/versioning policy has not been established.
 
 CompactCodes is licensed under the [MIT License](LICENSE). The NuGet package declares the `MIT` license expression and includes the license text.
